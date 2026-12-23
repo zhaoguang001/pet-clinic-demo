@@ -1,128 +1,18 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>宠物医院预约平台｜交互演示</title>
-<style>
-:root{--ink:#182230;--muted:#697586;--line:#e7ebf0;--bg:#f5f7fa;--blue:#2463eb;--pale:#edf3ff;--green:#13865c;--amber:#a45b0a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:9px 13px;background:var(--blue);color:white;font-weight:600}button.secondary{background:white;color:var(--ink);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--muted)}button:disabled{opacity:.45;cursor:not-allowed}
-.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.side{background:#fff;border-right:1px solid var(--line);padding:22px 16px}.brand{font-size:17px;font-weight:800;display:flex;gap:10px;align-items:center;margin:2px 8px 26px}.logo{background:#e8f1ff;color:#245bd5;width:34px;height:34px;border-radius:11px;display:grid;place-items:center}.tenant{border:1px solid var(--line);padding:11px;border-radius:12px;margin-bottom:22px}.tenant small,.muted{color:var(--muted)}.tenant strong{display:block;margin:3px 0}.navlabel{font-size:11px;color:#9aa4b2;margin:18px 10px 7px}.nav button{display:block;width:100%;text-align:left;background:transparent;color:#566171;font-weight:500;margin:3px 0}.nav button.active{background:var(--pale);color:#2058d1;font-weight:700}.sidefoot{position:sticky;top:calc(100vh - 80px);margin-top:35px;color:var(--muted);font-size:12px;padding:10px}
-main{min-width:0}.top{height:66px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.crumb{color:var(--muted)}.user{display:flex;gap:10px;align-items:center}.avatar{width:32px;height:32px;border-radius:50%;background:#e8f1ff;color:#245bd5;display:grid;place-items:center;font-weight:700}
-.content{max-width:1240px;margin:auto;padding:28px 30px 50px}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}.heading h1{margin:0 0 5px;font-size:25px}.heading p{margin:0;color:var(--muted)}.pill{display:inline-flex;border-radius:99px;padding:4px 9px;font-size:12px;background:#eef2f6;color:#586474}.pill.green{background:#e7f7ef;color:var(--green)}.pill.amber{background:#fff3df;color:var(--amber)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.metric{font-size:27px;font-weight:800;margin:8px 0 2px}.metricnote{font-size:12px;color:var(--muted)}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panelhead h2{font-size:16px;margin:0}.layout2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #eef0f3}th{font-size:12px;color:var(--muted);font-weight:600}td{font-size:13px}.pet{display:flex;gap:10px;align-items:center}.peticon{width:34px;height:34px;border-radius:10px;background:#fff2e7;display:grid;place-items:center;font-size:18px}.status{font-size:12px;padding:4px 8px;border-radius:99px;background:#fff3df;color:#a45b0a}.status.ok{background:#e7f7ef;color:#13865c}.status.no{background:#fcecec;color:#b43b3b}.barrow{display:grid;grid-template-columns:75px 1fr 30px;gap:8px;align-items:center;margin:15px 0;color:var(--muted);font-size:12px}.bar{height:8px;background:#eef1f5;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#6e96ef;border-radius:8px}.page{display:none}.page.active{display:block}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select,.field input,.field select{border:1px solid var(--line);background:white;border-radius:9px;padding:9px 11px;color:var(--ink)}.toolbar input{min-width:220px}.clinicgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cliniccard h3{margin:5px 0}.cliniccard p{color:var(--muted);font-size:13px}.cliniccard .actions{display:flex;gap:8px;margin-top:15px}.slotgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.slot{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:500}.slot.chosen{border-color:var(--blue);background:var(--pale);color:var(--blue)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}.modalback{display:none;position:fixed;inset:0;background:#14203366;z-index:5;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{background:white;border-radius:16px;padding:22px;width:min(540px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #10182833}.modalhead{display:flex;justify-content:space-between;align-items:center}.modal h2{margin:0}.close{background:transparent;color:var(--muted);font-size:22px;padding:0 6px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#172334;color:white;padding:11px 18px;border-radius:10px;display:none;z-index:10}.toast.show{display:block}.note{background:#f1f6ff;border:1px solid #dce8ff;border-radius:12px;padding:13px;color:#3d5f9d;font-size:13px;margin-top:15px}
-@media(max-width:900px){.shell{grid-template-columns:1fr}.side{display:none}.content{padding:20px 16px}.cards{grid-template-columns:repeat(2,1fr)}.layout2{grid-template-columns:1fr}.clinicgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.top{padding:0 15px}.heading{display:block}.heading button{margin-top:14px}.cards{gap:8px}.card,.panel{padding:13px}.clinicgrid{grid-template-columns:1fr}.slotgrid{grid-template-columns:repeat(3,1fr)}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#087f73">
+  <title>宠医预约平台 · 交互演示</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="side">
- <div class="brand"><span class="logo">🐾</span>宠医预约平台</div>
- <div class="tenant"><small>当前演示医院 · 独立机构</small><strong id="tenantName">暖心动物医院</strong><select id="tenantSelect" style="width:100%;border:0;padding:5px 0;background:white" onchange="switchTenant()"><option value="warm">暖心动物医院</option><option value="sun">阳光宠物医疗</option><option value="forest">森林动物诊所</option></select></div>
- <div class="navlabel">工作台</div>
- <nav class="nav">
-  <button class="active" data-page="dashboard" onclick="go('dashboard',this)">▦　经营概览</button>
-  <button data-page="appointments" onclick="go('appointments',this)">▣　预约管理</button>
-  <button data-page="clinics" onclick="go('clinics',this)">⌂　门店管理</button>
-  <button data-page="pets" onclick="go('pets',this)">♧　客户与宠物</button>
-  <button data-page="services" onclick="go('services',this)">✚　服务项目</button>
-  <button data-page="staff" onclick="go('staff',this)">♙　员工与权限</button>
- </nav>
- <div class="navlabel">平台管理</div><nav class="nav"><button onclick="openPlatform()">⚙　平台机构管理</button></nav>
- <div class="sidefoot">演示版本 0.2<br>所有操作均为模拟数据<br>所有操作均在本页面模拟，刷新后恢复初始数据。</div>
-</aside>
-<main>
- <header class="top"><div class="crumb">工作台　/　<span id="crumb">经营概览</span></div><div class="user"><span class="pill green">体验环境</span><div class="avatar">王</div><span>王店长</span></div></header>
- <div class="content">
-  <section class="page active" id="dashboard">
-   <div class="heading"><div><h1>早上好，王店长 👋</h1><p>这里是 <b class="tenantInline">暖心动物医院</b> 的今日经营情况。</p></div><button onclick="openBooking()">＋ 新建预约</button></div>
-   <div class="cards">
-    <div class="card"><span class="muted">今日预约</span><div class="metric" id="mToday">28</div><div class="metricnote">较昨日 +12.5%</div></div>
-    <div class="card"><span class="muted">待确认</span><div class="metric" id="mPending">6</div><div class="metricnote">需要及时处理</div></div>
-    <div class="card"><span class="muted">今日已完成</span><div class="metric" id="mDone">15</div><div class="metricnote">完成率 53.6%</div></div>
-    <div class="card"><span class="muted">服务门店</span><div class="metric" id="mClinics">3</div><div class="metricnote">当前医院机构门店</div></div>
-   </div>
-   <div class="layout2">
-    <div class="panel"><div class="panelhead"><h2>近期预约</h2><button class="ghost" onclick="go('appointments')">查看全部 →</button></div><div class="tablewrap"><table><thead><tr><th>宠物 / 主人</th><th>预约项目</th><th>门店 / 时间</th><th>状态</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
-    <div class="panel"><div class="panelhead"><h2>预约状态分布</h2><span class="muted">本周</span></div><div class="barrow"><span>已确认</span><div class="bar"><i style="width:72%"></i></div><b>72</b></div><div class="barrow"><span>待确认</span><div class="bar"><i style="width:25%"></i></div><b>25</b></div><div class="barrow"><span>已完成</span><div class="bar"><i style="width:88%"></i></div><b>88</b></div><div class="barrow"><span>已取消</span><div class="bar"><i style="width:12%"></i></div><b>12</b></div><div class="note">提示：本演示展示单医院机构工作台。切换左侧医院，可体验不同医院机构的数据隔离效果。</div></div>
-   </div>
-  </section>
-  <section class="page" id="appointments">
-   <div class="heading"><div><h1>预约管理</h1><p>查看、确认和处理当前医院医院机构的预约。</p></div><button onclick="openBooking()">＋ 新建预约</button></div>
-   <div class="toolbar"><input id="searchAppt" placeholder="搜索宠物、主人或预约编号" oninput="renderAppointments()"><select id="statusFilter" onchange="renderAppointments()"><option value="">全部状态</option><option>待确认</option><option>已确认</option><option>已完成</option><option>已取消</option></select><select id="clinicFilter" onchange="renderAppointments()"><option value="">全部门店</option><option>中心院</option><option>城西分院</option><option>滨江分院</option></select></div>
-   <div class="panel tablewrap"><table><thead><tr><th>预约编号</th><th>宠物 / 主人</th><th>预约服务</th><th>门店 / 时间</th><th>医生</th><th>状态</th><th>操作</th></tr></thead><tbody id="apptRows"></tbody></table></div>
-  </section>
-  <section class="page" id="clinics">
-   <div class="heading"><div><h1>门店管理</h1><p>管理当前医院旗下的门店资料与营业状态。</p></div><button onclick="addClinic()">＋ 新增门店</button></div><div class="clinicgrid" id="clinicCards"></div>
-  </section>
-  <section class="page" id="pets">
-   <div class="heading"><div><h1>客户与宠物</h1><p>客户和宠物档案仅属于当前医院医院机构。</p></div><button onclick="addCustomer()">＋ 新增客户</button></div><div class="panel tablewrap"><table><thead><tr><th>宠物</th><th>主人</th><th>物种 / 品种</th><th>联系电话</th><th>最近到店</th></tr></thead><tbody id="petRows"></tbody></table></div>
-  </section>
-  <section class="page" id="services">
-   <div class="heading"><div><h1>服务项目</h1><p>医院机构统一维护服务目录，各门店可配置可预约情况。</p></div><button onclick="addService()">＋ 新增服务</button></div><div class="clinicgrid" id="serviceCards"></div>
-  </section>
-  <section class="page" id="staff">
-   <div class="heading"><div><h1>员工与权限</h1><p>通过医院机构成员和门店授权控制员工可访问的数据范围。</p></div><button onclick="addStaff()">＋ 邀请员工</button></div><div class="panel tablewrap"><table><thead><tr><th>员工</th><th>角色</th><th>所属门店</th><th>账号状态</th></tr></thead><tbody><tr><td>王敏</td><td>医院机构管理员</td><td>全部门店</td><td><span class="status ok">正常</span></td></tr><tr><td>李医生</td><td>医生</td><td>中心院</td><td><span class="status ok">正常</span></td></tr><tr><td>陈前台</td><td>门店前台</td><td>城西分院</td><td><span class="status ok">正常</span></td></tr></tbody></table></div><div class="note">安全说明：本页面仅用于体验操作流程，不具备真实账号权限和数据隔离能力。正式系统将由服务端和数据库共同执行权限校验。</div>
-  </section>
- </div>
-</main>
-</div>
-<div class="modalback" id="bookingModal"><div class="modal"><div class="modalhead"><h2>新建预约</h2><button class="close" onclick="closeBooking()">×</button></div><p class="muted">为当前医院医院机构创建一条演示预约。</p>
- <div class="field"><label>选择门店</label><select id="bClinic"><option>中心院</option><option>城西分院</option><option>滨江分院</option></select></div>
- <div class="field"><label>宠物主人</label><input id="bOwner" value="林女士"></div><div class="field"><label>宠物名称</label><input id="bPet" value="雪球"></div>
- <div class="field"><label>预约服务</label><select id="bService"><option>基础体检</option><option>疫苗接种</option><option>皮肤检查</option><option>洗护服务</option></select></div>
- <div class="field"><label>预约日期</label><input id="bDate" type="date" value="2026-12-24"></div><div class="field"><label>选择时段</label><div class="slotgrid" id="slots"></div></div>
- <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:20px"><button class="secondary" onclick="closeBooking()">取消</button><button onclick="submitBooking()">提交预约</button></div>
- </div></div>
-<div class="toast" id="toast"></div>
-<script>
-const datasets={
-warm:{name:'暖心动物医院',today:28,pending:6,done:15,clinics:['中心院','城西分院','滨江分院'],appointments:[
-{id:'预约26001',pet:'布丁',owner:'林女士',service:'基础体检',clinic:'中心院',time:'09:30',doctor:'李医生',status:'待确认'},
-{id:'预约26002',pet:'可乐',owner:'周先生',service:'疫苗接种',clinic:'城西分院',time:'10:00',doctor:'陈医生',status:'已确认'},
-{id:'预约26003',pet:'奶茶',owner:'赵女士',service:'皮肤检查',clinic:'中心院',time:'10:30',doctor:'李医生',status:'已完成'},
-{id:'预约26004',pet:'豆豆',owner:'吴女士',service:'基础体检',clinic:'滨江分院',time:'11:00',doctor:'王医生',status:'待确认'},
-{id:'预约26005',pet:'球球',owner:'孙先生',service:'疫苗接种',clinic:'城西分院',time:'13:30',doctor:'陈医生',status:'已确认'}]},
-sun:{name:'阳光宠物医疗',today:17,pending:3,done:9,clinics:['人民路店','大学城店'],appointments:[
-{id:'预约26011',pet:'幸运',owner:'高女士',service:'疫苗接种',clinic:'人民路店',time:'09:00',doctor:'刘医生',status:'待确认'},
-{id:'预约26012',pet:'团子',owner:'马先生',service:'基础体检',clinic:'大学城店',time:'10:30',doctor:'何医生',status:'已确认'},
-{id:'预约26013',pet:'奥利奥',owner:'郑女士',service:'皮肤检查',clinic:'人民路店',time:'14:00',doctor:'刘医生',status:'已完成'}]},
-forest:{name:'森林动物诊所',today:9,pending:1,done:5,clinics:['森林路总店'],appointments:[
-{id:'预约26021',pet:'小虎',owner:'唐先生',service:'基础体检',clinic:'森林路总店',time:'11:00',doctor:'杨医生',status:'待确认'},
-{id:'预约26022',pet:'花花',owner:'许女士',service:'洗护服务',clinic:'森林路总店',time:'15:00',doctor:'杨医生',status:'已确认'}]}
-};
-let current='warm',selectedSlot='09:30';
-const extra={warm:{services:['基础体检','疫苗接种','皮肤检查','洗护服务'],staff:[['王敏','医院管理员','全部门店'],['李医生','医生','中心院'],['陈前台','门店前台','城西分院']],customers:[]},sun:{services:['基础体检','疫苗接种','皮肤检查'],staff:[['高敏','医院管理员','全部门店'],['刘医生','医生','人民路店']],customers:[]},forest:{services:['基础体检','洗护服务'],staff:[['唐经理','医院管理员','全部门店'],['杨医生','医生','森林路总店']],customers:[]}};
-function data(){return datasets[current]}
-function switchTenant(){current=document.getElementById('tenantSelect').value;document.getElementById('tenantName').textContent=data().name;document.querySelectorAll('.tenantInline').forEach(e=>e.textContent=data().name);document.getElementById('mToday').textContent=data().today;document.getElementById('mPending').textContent=data().pending;document.getElementById('mDone').textContent=data().done;document.getElementById('mClinics').textContent=data().clinics.length;renderAll();toast('已切换至 '+data().name+'：当前页面仅展示该医院机构数据')}
-function go(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=({dashboard:'经营概览',appointments:'预约管理',clinics:'门店管理',pets:'客户与宠物',services:'服务项目',staff:'员工与权限'})[id];if(id==='appointments')renderAppointments()}
-function status(s){return '<span class="status '+(s==='已确认'||s==='已完成'?'ok':s==='已取消'?'no':'')+'">'+s+'</span>'}
-function renderAll(){renderRecent();renderAppointments();renderClinics();renderPets();renderServices();renderStaff()}
-function renderRecent(){document.getElementById('recentRows').innerHTML=data().appointments.slice(0,4).map(a=>'<tr><td><div class="pet"><div class="peticon">🐶</div><div><b>'+a.pet+'</b><div class="muted">'+a.owner+'</div></div></div></td><td>'+a.service+'</td><td>'+a.clinic+'<div class="muted">'+a.time+'</div></td><td>'+status(a.status)+'</td></tr>').join('')}
-function renderAppointments(){let q=(document.getElementById('searchAppt')?.value||'').toLowerCase(),s=document.getElementById('statusFilter')?.value||'',c=document.getElementById('clinicFilter')?.value||'';let rows=data().appointments.filter(a=>(!q||(a.pet+a.owner+a.id).toLowerCase().includes(q))&&(!s||a.status===s)&&(!c||a.clinic===c));document.getElementById('apptRows').innerHTML=rows.map(a=>'<tr><td>'+a.id+'</td><td><b>'+a.pet+'</b><div class="muted">'+a.owner+'</div></td><td>'+a.service+'</td><td>'+a.clinic+'<div class="muted">'+a.time+'</div></td><td>'+a.doctor+'</td><td>'+status(a.status)+'</td><td>'+(a.status==='待确认'?'<button style="padding:6px 9px" onclick="changeStatus(\''+a.id+'\',\'已确认\')">确认</button> <button class="secondary" style="padding:6px 9px" onclick="changeStatus(\''+a.id+'\',\'已取消\')">拒绝</button>':'<button class="secondary" style="padding:6px 9px" onclick="toast(\'预约详情将在下一版实现\')">详情</button>')+'</td></tr>').join('')||'<tr><td colspan="7" class="muted">没有匹配的预约</td></tr>'}
-function changeStatus(id,s){let a=data().appointments.find(x=>x.id===id);if(a){a.status=s;renderAll();toast(id+' 已更新为'+s+'（模拟操作）')}}
-function renderClinics(){document.getElementById('clinicCards').innerHTML=data().clinics.map((c,i)=>'<div class="panel cliniccard"><span class="pill green">营业中</span><h3>'+c+'</h3><p>📍 '+['幸福路 88 号','星河街 26 号','滨江大道 100 号'][i%3]+'</p><p>营业时间：09:00 - 20:00</p><p>可预约服务：基础体检、疫苗接种、常规检查</p><div class="actions"><button class="secondary" onclick="toast(\'门店资料编辑将在下一版实现\')">编辑门店</button><button class="ghost" onclick="toast(\'正在查看 '+c+'\')">查看排班</button></div></div>').join('')}
-function renderPets(){let rows=data().appointments.map(a=>({pet:a.pet,owner:a.owner,time:a.time})).concat(extra[current].customers);document.getElementById('petRows').innerHTML=rows.map(a=>'<tr><td><div class="pet"><div class="peticon">🐾</div><b>'+a.pet+'</b></div></td><td>'+a.owner+'</td><td>犬 / 未填写</td><td>138****0000</td><td>'+a.time+'</td></tr>').join('')}
-function renderServices(){document.getElementById('serviceCards').innerHTML=['基础体检','疫苗接种','皮肤检查','洗护服务'].map((s,i)=>'<div class="panel cliniccard"><span class="pill">服务项目</span><h3>'+s+'</h3><p>参考时长：'+[30,20,40,60][i]+' 分钟</p><p>适用门店：'+data().clinics.length+' 家</p><p>预约状态：开放预约</p><button class="secondary" onclick="toast(\'服务配置将在下一版实现\')">管理服务</button></div>').join('')}
-function renderStaff(){document.getElementById('staffRows').innerHTML=extra[current].staff.map(s=>'<tr><td>'+s[0]+'</td><td>'+s[1]+'</td><td>'+s[2]+'</td><td><span class="status ok">正常</span></td><td><button class="secondary" onclick="editStaff(\\''+s[0]+'\\')">调整权限</button></td></tr>').join('')}
-function openBooking(){document.getElementById('bookingModal').classList.add('show');document.getElementById('bClinic').innerHTML=data().clinics.map(c=>'<option>'+c+'</option>').join('');document.getElementById('bService').innerHTML=extra[current].services.map(c=>'<option>'+c+'</option>').join('');drawSlots()}
-function closeBooking(){document.getElementById('bookingModal').classList.remove('show')}
-function drawSlots(){let times=['09:00','09:30','10:00','10:30','11:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30'];selectedSlot='09:30';document.getElementById('slots').innerHTML=times.map(t=>'<button class="slot '+(t===selectedSlot?'chosen':'')+'" onclick="chooseSlot(\''+t+'\',this)">'+t+'</button>').join('')}
-function chooseSlot(t,el){selectedSlot=t;document.querySelectorAll('.slot').forEach(b=>b.classList.remove('chosen'));el.classList.add('chosen')}
-function submitBooking(){let pet=document.getElementById('bPet').value.trim(),owner=document.getElementById('bOwner').value.trim();if(!pet||!owner){toast('请填写宠物和主人信息');return}let prefix=current==='warm'?'暖心':current==='sun'?'阳光':'森林';let a={id:prefix+'-'+Date.now().toString().slice(-5),pet,owner,service:document.getElementById('bService').value,clinic:document.getElementById('bClinic').value,time:selectedSlot,doctor:'待分配',status:'待确认'};data().appointments.unshift(a);data().today++;data().pending++;switchTenantRefresh();closeBooking();go('appointments');toast('预约已模拟创建：'+a.id)}
-function switchTenantRefresh(){document.getElementById('mToday').textContent=data().today;document.getElementById('mPending').textContent=data().pending;renderAll()}
-
-function addClinic(){let n=prompt('请输入新门店名称');if(!n)return;if(data().clinics.includes(n)){toast('门店已存在');return}data().clinics.push(n);document.getElementById('mClinics').textContent=data().clinics.length;renderAll();toast('门店已添加')}
-function editClinic(n){let v=prompt('修改门店名称',n);if(!v||v===n)return;let i=data().clinics.indexOf(n);data().clinics[i]=v;renderAll();toast('门店资料已修改')}
-function showSchedule(n){let list=data().appointments.filter(a=>a.clinic===n).map(a=>a.time+' '+a.pet+' '+a.service).join('\\n')||'当前没有预约';alert(n+' 今日排班\\n'+list)}
-function addCustomer(){let owner=prompt('请输入宠物主人姓名');if(!owner)return;let pet=prompt('请输入宠物名称');if(!pet)return;extra[current].customers.push({owner,pet,time:'新建档案'});renderPets();toast('客户和宠物档案已添加')}
-function addService(){let n=prompt('请输入服务项目名称');if(!n)return;if(extra[current].services.includes(n)){toast('服务项目已存在');return}extra[current].services.push(n);renderServices();toast('服务项目已添加')}
-function editService(n){let v=prompt('修改服务项目名称',n);if(!v||v===n)return;let i=extra[current].services.indexOf(n);extra[current].services[i]=v;renderServices();toast('服务项目已修改')}
-function addStaff(){let n=prompt('请输入员工姓名');if(!n)return;let role=prompt('请输入员工角色：医院管理员、门店管理员、医生或门店前台','门店前台');if(!role)return;let clinic=prompt('请输入授权门店名称，全部门店表示不限制',data().clinics[0]);if(!clinic)return;extra[current].staff.push([n,role,clinic]);renderStaff();toast('员工已添加')}
-function editStaff(n){let s=extra[current].staff.find(x=>x[0]===n);if(!s)return;let role=prompt('调整员工角色',s[1]);if(!role)return;let clinic=prompt('调整授权门店',s[2]);if(!clinic)return;s[1]=role;s[2]=clinic;renderStaff();toast('员工权限已调整')}
-function showAppointment(id){let a=data().appointments.find(x=>x.id===id);if(a)alert('预约详情\\n编号：'+a.id+'\\n宠物：'+a.pet+'\\n主人：'+a.owner+'\\n服务：'+a.service+'\\n门店：'+a.clinic+'\\n时间：'+a.time+'\\n医生：'+a.doctor+'\\n状态：'+a.status)}
-function openPlatform(){let summary=Object.values(datasets).map(x=>x.name+'：'+x.clinics.length+' 家门店').join('\\n');alert('平台机构管理（演示）\\n当前已入驻医院：3 家\\n'+summary+'\\n\\n正式版本将在此管理机构审核、启用和停用。')}
-let toastTimer;function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
-renderAll();
-</script>
-</body></html>
+  <div id="app"></div>
+  <dialog id="modal" aria-labelledby="title"></dialog>
+  <div id="toast" role="status"></div>
+  <script src="icons.js"></script>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

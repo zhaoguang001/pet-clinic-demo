@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 186" fill="none">
+<defs>
+ <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#ffbd64"/><stop offset="1" stop-color="#ee8b3b"/></linearGradient>
+ <g id="leaf"><path d="M0 0C-32-74-72-38-35-17Q-14-6 0 0" fill="#71c3ad"/><path d="M-36-30L0 0" stroke="#439d8c" stroke-width="2"/></g>
+ <g id="star" fill="#fff"><path d="M0-12Q1 0 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"/></g>
+ <g id="eye"><ellipse rx="5" ry="6.8" fill="#45332f"/><circle cx="-1.5" cy="-2" r="1.6" fill="white"/></g>
+</defs>
+<circle cx="269" cy="183" r="172" fill="#fff" opacity=".35"/>
+<path d="M0 188Q60 126 170 157T490 93V188" fill="#b1e4d0"/>
+<g fill="#fff" opacity=".8">
+ <path d="M32 76a14 13 0 0 1 16-11a19 19 0 0 1 36 0a16 12 0 0 1 15 11Z"/>
+ <path d="M409 41a10 8 0 0 1 12-6a13 13 0 0 1 25 1a9 7 0 0 1 10 5Z"/>
+</g>
+<use href="#leaf" transform="translate(126 186) scale(1.5)"/>
+<use href="#leaf" transform="translate(146 186) rotate(28) scale(1.5)"/>
+<use href="#leaf" transform="translate(413 186) rotate(90) scale(1.4)"/>
+<use href="#leaf" transform="translate(417 186) rotate(115)"/>
+<use href="#star" x="97" y="100"/><use href="#star" x="282" y="60"/><use href="#star" x="431" y="96"/>
+<path d="M274 38C267 31 251 22 260 14Q267 9 272 18Q278 5 286 12Q295 20 274 38" fill="#ff8276"/>
+<g stroke="#714431" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
+<!-- 柯基 -->
+<path d="M138 191Q145 115 198 115T264 191" fill="url(#fur)"/>
+<path d="M161 190Q167 149 198 147Q230 147 241 190" fill="#fff9e9" stroke="none"/>
+<path d="M145 134Q190 155 246 135L241 157Q191 175 150 155Z" fill="#158d87"/>
+<circle cx="197" cy="163" r="10" fill="#ffce61"/>
+<g transform="rotate(-6 191 96)">
+<path d="M130 90C113 58 118 13 133 14Q148 14 177 53Q195 48 215 53C245 11 266 2 266 47Q266 70 257 92C287 178 98 176 130 90Z" fill="url(#fur)"/>
+<path d="M137 74Q129 59 132 30Q146 35 161 60M229 60Q245 36 254 31Q259 54 249 76" fill="#fb9182" stroke="none"/>
+<path d="M128 106Q153 127 176 103Q185 93 190 63Q193 53 197 68Q203 97 215 105Q237 122 259 107C262 169 125 166 128 106" fill="#fff9e9" stroke="none"/>
+<path d="M151 81Q156 75 163 76M223 76Q229 75 233 81" stroke="#fff2d9" stroke-width="5"/>
+<g stroke="none"><use href="#eye" x="161" y="95"/><use href="#eye" x="225" y="95"/><ellipse cx="148" cy="109" rx="10" ry="5" fill="#ff917a"/><ellipse cx="239" cy="109" rx="10" ry="5" fill="#ff917a"/></g>
+<path d="M178 121C177 148 208 148 208 121L193 116Z" fill="#f77f7b"/><path d="M193 111V116Q185 128 172 119M193 116Q203 128 215 119"/>
+<path d="M184 106C184 102 202 102 202 106Q193 121 184 106" fill="#47322b"/>
+</g>
+<!-- 猫咪 -->
+<g transform="rotate(7 338 133)">
+<path d="M285 196Q286 141 341 141T396 196" fill="#fffcf3"/>
+<path d="M282 118L283 65Q285 53 298 62L324 77Q340 73 359 77L386 58Q396 53 398 66L400 114C428 184 256 187 282 118Z" fill="#fffcf3"/>
+<path d="M284 109L285 65Q287 58 296 63L324 79Q334 78 336 78Q323 119 284 109M360 79L388 59Q395 56 396 68L398 106Q369 106 360 79" fill="#b7aa9e" stroke="none"/>
+<path d="M293 91L294 72L311 83M373 83L388 70L389 92" fill="#ffab9e" stroke="none"/>
+<path d="M305 121Q312 111 319 121M363 121Q370 111 376 121M340 133Q334 142 329 134M340 133Q346 142 351 134M337 128H343L340 132ZM291 130L267 127M292 138L270 143M389 129L413 125M389 137L414 142"/>
+<path d="M302 133H311M370 133H379" stroke="#ffb7a7" stroke-width="8"/>
+</g>
+<path d="M0 182H490" stroke="#80c7b5" stroke-width="9"/>
+<g fill="#fffbef"><path id="paw" d="M122 178Q123 159 144 161Q165 161 163 179Q162 187 143 186Q121 187 122 178ZM135 185V178M148 185V178"/><use href="#paw" x="103"/><use href="#paw" x="168" y="1"/><use href="#paw" x="232" y="1"/></g>
+</g></svg>
